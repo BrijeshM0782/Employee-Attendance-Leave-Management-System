@@ -8,20 +8,20 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "departments")
 public class Department {
-	
-	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Integer deptId;
-	
-	@Column(unique = true)
-	private String deptName;
-	
-	@OneToMany(mappedBy = "deparment")
-	private List<Employee> employee;
-	
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long departmentId;
+
+    @Column(name = "department_name", unique = true)
+    private String departmentName;
+
+    @OneToMany(mappedBy = "department")
+    private List<Employee> employees;
 
 }
